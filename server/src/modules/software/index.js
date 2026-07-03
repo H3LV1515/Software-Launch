@@ -1,0 +1,1 @@
+export { default as SoftwareRouter } from './software.routes.js';

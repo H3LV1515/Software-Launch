@@ -1,0 +1,136 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+
+enum SoftwareStatus {
+  DEVELOPMENT
+  BETA
+  STABLE
+  DEPRECATED
+  }
+
+enum UserRole {
+  ADIMN
+  EDITOR
+}
+
+model User {
+  id          Int                     @id  @default(autoincrement())
+  name        String
+  email       String                  @unique
+  password    String
+  avatar      String?
+  role        UserRole  @default(EDITOR)
+  isActive    Boolean   @default(true)
+  lastLogin   DateTime
+
+  Softwares   Software[]
+
+  createdAt   DateTime                @default(now())
+  updatedAt   DateTime                @updatedAt
+  @@index([email])
+}
+
+model Software {
+  id                Int                @id @default(autoincrement())
+  title             String
+  slug              String              @unique
+  shortDescription  String
+  description       String
+  logo              String?
+  banner            String?
+  githubUrl         String?
+  demoUrl           String?
+  downloadUrl       String?
+  documentationUrl  String?
+  license           String?
+  featured          Boolean            @default(false)
+  status            SoftwareStatus     @default(DEVELOPMENT)
+  views             Int                @default(0)
+  downloads         Int                @default(0)
+  categoryId        Int
+  UserId            Int
+  category          Category           @relation(fields: [categoryId], references: [id])
+  author            User               @relation(fields: [UserId], references: [id])
+  screenshots       Screenshot[]
+  versions          Version[]
+  technologies      Technology[]
+  tags              Tag[]
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  @@index([slug])
+  @@index([categoryId])
+  @@index([UserId])
+  @@index([status])
+}
+
+model Category {
+  id              Int                @id  @default(autoincrement())
+  name            String
+  slug            String             @unique
+  description     String?
+  icon            String?
+  color           String?
+  softwares       Software[]
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  @@index([slug])
+}
+
+model Technology {
+  id              Int                @id   @default(autoincrement())
+  name            String             @unique
+  icon            String?
+  website         String?
+  color           String?
+  softwares       Software[]
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  @@index([name])
+}
+
+model Tag {
+  id              Int                @id   @default(autoincrement())
+  name            String             @unique
+  color           String?
+  softwares       Software[]
+}
+
+model Screenshot {
+  id              Int                @id   @default(autoincrement())
+  image           String
+  caption         String?
+  order           Int                @default(0)
+  SoftwareId      Int
+  software        Software           @relation(fields: [SoftwareId], references: [id])
+}
+
+model Version {
+  id              Int                @id  @default(autoincrement())
+  versions        String
+  changelog       String
+  downloadUrl     String?
+  releaseData     DateTime
+  SoftwareId      Int
+  software        Software           @relation(fields: [SoftwareId], references: [id])
+}
+
+model Massage {
+  id              Int               @id   @default(autoincrement())
+  name            String
+  email           String
+  subject         String
+  massage         String
+  isRead          Boolean           @default(false)
+  createdAt       DateTime          @default(now())
+}
