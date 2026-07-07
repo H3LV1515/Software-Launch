@@ -1,0 +1,6 @@
+{
+  "name": "DPDT Portal - Copia Group",
+  "description": "The official technology hub and software catalog for the Department of Research, Development, and Technology (DPDT) of Copia Group of Companies, SA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

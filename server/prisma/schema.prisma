@@ -20,7 +20,7 @@ enum SoftwareStatus {
   }
 
 enum UserRole {
-  ADIMN
+  ADMIN
   EDITOR
 }
 
